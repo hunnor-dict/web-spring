@@ -249,11 +249,39 @@ function Switcher() {
 
 }
 
+// Turns every translation (<span class="trans">...</span>) in the results into a link
+// that starts a new search for that word, so the user can look up a translation
+// with a single click (or Enter, since it is a real link). See issue #4.
+function Translations() {
+
+	this.bindTranslations = function() {
+		var lang = new URLSearchParams(window.location.search).get("lang");
+		$("span.trans").each(function() {
+			var term = $(this).text().trim();
+			if (term.length === 0) {
+				return;
+			}
+			var url = "/?term=" + encodeURIComponent(term);
+			if (lang !== null && lang.length > 0) {
+				url += "&lang=" + encodeURIComponent(lang);
+			}
+			$("<a>", {
+				"class": "trans trans-link",
+				href: url,
+				title: term,
+				text: term
+			}).replaceAll(this);
+		});
+	}
+
+}
+
 $(document).ready(function() {
 
 	var searcher = new Searcher(),
 		settings = new Settings(),
-		switcher = new Switcher();
+		switcher = new Switcher(),
+		translations = new Translations();
 
 	searcher.bindChars();
 	searcher.bindDelete();
@@ -263,5 +291,7 @@ $(document).ready(function() {
 	settings.bindSettings();
 
 	switcher.bindSwitches();
+
+	translations.bindTranslations();
 
 });

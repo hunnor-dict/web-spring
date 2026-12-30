@@ -68,6 +68,21 @@ span.q {
 	font-weight: bold;
 }
 
+/* Translations are links to a new search (issue #4): keep the look close to plain
+   text, with a subtle dashed underline that turns solid on hover. */
+a.trans-link {
+	color: inherit;
+	text-decoration: none;
+	border-bottom: 1px dotted #808080;
+}
+
+a.trans-link:hover,
+a.trans-link:focus {
+	color: inherit;
+	text-decoration: none;
+	border-bottom: 1px solid #808080;
+}
+
 ul.form {
 	list-style-type: none;
 	padding-left: 0;
